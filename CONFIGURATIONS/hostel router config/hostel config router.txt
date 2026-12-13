@@ -1,0 +1,31 @@
+enable
+configure terminal
+hostname Router2
+no ip domain-lookup
+enable secret muj@123
+ip domain-name muj.edu
+username admin secret admin
+
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+ no shutdown
+interface Serial0/1/0
+ ip address 10.0.0.2 255.0.0.0
+ no shutdown
+
+router rip
+ version 2
+ no auto-summary
+ network 192.168.3.0
+ network 10.0.0.0
+
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+ password muj@123
+ login
+line vty 0 4
+ login local
+ transport input ssh
+end
+write memory

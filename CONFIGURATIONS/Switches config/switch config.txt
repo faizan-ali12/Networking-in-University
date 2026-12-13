@@ -1,0 +1,8 @@
+enable
+configure terminal
+hostname Server_SW      ! Campus_SW for S0, Hostel_SW for the hostel switch
+line console 0
+ password cisco
+ login
+end
+write memory
